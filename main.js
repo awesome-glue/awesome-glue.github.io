@@ -1,13 +1,9 @@
-(() => {
-  'use strict';
-
-  // ── Copy Functionality (Invoker Commands & Live Region) ──
+// ── Copy Functionality (Invoker Commands & Live Region) ──
 const copyTimers = new WeakMap();
 let lastCopyMessage = '';
 
 function reportCopyStatus(button, ok) {
-  const wrap = button.closest('.copy-wrap');
-  const tip = wrap ? wrap.querySelector('.tip') : button.nextElementSibling;
+  const tip = button.nextElementSibling;
   clearTimeout(copyTimers.get(button));
   button.removeAttribute('data-copied');
   button.removeAttribute('data-failed');
@@ -16,7 +12,6 @@ function reportCopyStatus(button, ok) {
   lastCopyMessage = message;
 
   if (tip) tip.textContent = '';
-  void button.offsetWidth; // restart CSS animation
   button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
   if (tip) {
     requestAnimationFrame(() => (tip.textContent = message));
@@ -29,13 +24,7 @@ function reportCopyStatus(button, ok) {
 }
 
 async function copyText(button, target) {
-  if (!target) return;
-  let resolved = target;
-  if (target.classList && target.classList.contains('code-window')) {
-    const activePanel = target.querySelector('.tab-panel:not([hidden]), .tab-panel.active') || target;
-    resolved = activePanel.querySelector('code, pre') || activePanel;
-  }
-  const text = resolved.matches('input, textarea') ? resolved.value : resolved.innerText.trim();
+  const text = target?.innerText.trim();
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
@@ -46,20 +35,18 @@ async function copyText(button, target) {
   }
 }
 
-// Declarative Invoker Commands: command event on document (capture phase)
-document.addEventListener('command', (event) => {
-  if (event.command && event.command.startsWith('--copy')) {
-    copyText(event.source, event.target);
-  }
-}, true);
-
-// Fallback for browsers without native CommandEvent support
-if (!('CommandEvent' in window)) {
+// Declarative Invoker Commands with click fallback for older browsers
+if ('CommandEvent' in window) {
+  document.addEventListener('command', (event) => {
+    if (event.command === '--copy') {
+      copyText(event.source, event.target);
+    }
+  }, true);
+} else {
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('button[command^="--copy"]');
+    const button = event.target.closest('button[command="--copy"]');
     if (!button) return;
-    const targetId = button.getAttribute('commandfor');
-    const target = document.getElementById(targetId);
+    const target = document.getElementById(button.getAttribute('commandfor'));
     if (target) copyText(button, target);
   });
 }
@@ -75,7 +62,6 @@ document.querySelectorAll('.code-tabs').forEach(tablist => {
   function selectTab(selectedTab, focus = false) {
     tabs.forEach(tab => {
       const isSelected = tab === selectedTab;
-      tab.classList.toggle('active', isSelected);
       tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       tab.toggleAttribute('focusgroupstart', isSelected);
       tab.tabIndex = isSelected ? 0 : -1;
@@ -83,21 +69,17 @@ document.querySelectorAll('.code-tabs').forEach(tablist => {
 
     const targetId = selectedTab.getAttribute('data-tab');
     panels.forEach(panel => {
-      const matches = panel.id === targetId;
-      panel.classList.toggle('active', matches);
-      if (matches) {
+      if (panel.id === targetId) {
         panel.removeAttribute('hidden');
-        panel.tabIndex = 0;
       } else {
         panel.setAttribute('hidden', 'until-found');
-        panel.removeAttribute('tabindex');
       }
     });
 
     // Sync copy button target to active panel's code block
     if (copyBtn) {
-      const activeCode = windowEl.querySelector('.tab-panel:not([hidden]) code');
-      if (activeCode && activeCode.id) {
+      const activeCode = document.getElementById(targetId)?.querySelector('code');
+      if (activeCode?.id) {
         copyBtn.setAttribute('commandfor', activeCode.id);
       }
     }
@@ -153,6 +135,7 @@ if (CSS.supports('scroll-target-group: auto')) {
   };
   syncAriaCurrent();
   document.addEventListener('scrollend', syncAriaCurrent);
+  window.addEventListener('hashchange', syncAriaCurrent);
 } else {
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('main section[id], header[id]');
@@ -172,27 +155,46 @@ if (CSS.supports('scroll-target-group: auto')) {
   sections.forEach(s => spyObserver.observe(s));
 }
 
-// ── Navigation Reveal on Scroll (Fallback) ──
-if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
+// ── Navigation Reveal on Scroll (Fallback & Reduced Motion) ──
+const supportsScrollNav = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let navObserver = null;
+
+function syncNavRevealFallback() {
   const heroEl = document.getElementById('top');
   const navEl = document.querySelector('nav.nav');
+  if (!navEl) return;
 
-  if (heroEl && navEl && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
-            navEl.classList.remove('nav-visible');
-          } else {
-            navEl.classList.add('nav-visible');
-          }
-        });
-      },
-      { threshold: [0, 0.15, 0.5] }
-    );
-    observer.observe(heroEl);
-  } else if (navEl) {
+  const needsFallback = !supportsScrollNav || reducedMotionQuery.matches;
+  if (!needsFallback) {
+    if (navObserver) {
+      navObserver.disconnect();
+      navObserver = null;
+    }
+    navEl.classList.remove('nav-visible');
+    return;
+  }
+
+  if (heroEl) {
+    if (!navObserver) {
+      navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
+              navEl.classList.remove('nav-visible');
+            } else {
+              navEl.classList.add('nav-visible');
+            }
+          });
+        },
+        { threshold: [0, 0.15, 0.5] }
+      );
+      navObserver.observe(heroEl);
+    }
+  } else {
     navEl.classList.add('nav-visible');
   }
 }
-})();
+
+syncNavRevealFallback();
+reducedMotionQuery.addEventListener('change', syncNavRevealFallback);
