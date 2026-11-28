@@ -21,7 +21,7 @@
   <body>
 
     <!-- ── SVG Icon Sprite ────────────────────────────── -->
-    <svg width="0" height="0" style="display: none" aria-hidden="true">
+    <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
       <symbol id="icon-check" viewBox="0 0 24 24">
         <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="20 6 9 17 4 12"/>
       </symbol>
@@ -65,14 +65,16 @@
       <div class="container hero-container">
         <h1>The Developer Stack<br>for <span class="hero-accent">AWS Glue</span></h1>
         <p class="hero-desc">Write typed ETL jobs with Powertools, test locally and package production wheels with the CLI, and enforce quality gates on commit.</p>
+        <a href="#tools" class="hero-scroll-cue" aria-label="Get Started — jump to Core Tools">
+          <span>Get Started</span>
+          <span class="hero-cue-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"/>
+              <path d="m19 12-7 7-7-7"/>
+            </svg>
+          </span>
+        </a>
       </div>
-      <!-- Scroll indicator cue -->
-      <a href="#tools" class="hero-scroll-cue" aria-label="Explore Core Tools">
-        <span>Get Started</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </a>
     </header>
 
     <!-- ── Main Content ─────────────────────────────── -->
@@ -235,7 +237,7 @@
                     </span>
                   </div>
                   <div class="tab-panel" id="tab-term" role="tabpanel" aria-labelledby="tab-btn-term">
-                    <pre role="region" aria-labelledby="tab-btn-term" tabindex="0"><code id="snippet-term"><span class="code-comment"># Run Glue job locally inside Glue container</span>
+                    <pre tabindex="0"><code id="snippet-term"><span class="code-comment"># Run Glue job locally inside Glue container</span>
 $ gtk run .
 <span class="code-comment"># &gt; Job finished successfully in 2.31s</span>
 
@@ -249,7 +251,7 @@ $ gtk build .
 <span class="code-comment"># &gt; Created my-glue-job-0.1.0.gluewheels.zip</span></code></pre>
                   </div>
                   <div class="tab-panel" id="tab-toml" role="tabpanel" aria-labelledby="tab-btn-toml" hidden="until-found">
-                    <pre role="region" aria-labelledby="tab-btn-toml" tabindex="0"><code id="snippet-toml">[project]
+                    <pre tabindex="0"><code id="snippet-toml">[project]
 name = <span class="code-str">"my-glue-job"</span>
 version = <span class="code-str">"0.1.0"</span>
 dependencies = [
