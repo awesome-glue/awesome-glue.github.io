@@ -61,6 +61,7 @@ document.querySelectorAll('.code-tabs').forEach((tablist) => {
     }
 
     if (focus) selectedTab.focus();
+    selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
   }
 
   // Initialize roving tabindex
