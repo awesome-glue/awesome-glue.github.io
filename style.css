@@ -62,7 +62,7 @@
 html {
   box-sizing: border-box;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 12px);
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
@@ -230,13 +230,7 @@ section {
 }
 
 article[id] {
-  scroll-margin-top: calc(var(--nav-height) + 24px);
-}
-
-section[id],
-main[id],
-header[id] {
-  scroll-margin-top: var(--nav-height);
+  scroll-margin-top: 24px;
 }
 
 main[tabindex="-1"]:focus {
@@ -423,6 +417,7 @@ nav.nav {
   z-index: 100;
   background: var(--bg);
   border-block-end: 1px solid var(--border);
+  scroll-target-group: auto;
 }
 
 .nav-inner {
@@ -469,7 +464,6 @@ nav.nav {
   flex-wrap: wrap;
   gap: clamp(16px, 3vw, 32px);
   list-style: none;
-  scroll-target-group: auto;
 
   & a {
     color: var(--text-muted);

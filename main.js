@@ -8,6 +8,7 @@ if (CSS.supports('scroll-target-group: auto')) {
     });
   };
   syncAriaCurrent();
+  requestAnimationFrame(syncAriaCurrent);
   document.addEventListener('scrollend', syncAriaCurrent);
   window.addEventListener('hashchange', syncAriaCurrent);
 } else {
