@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#060b14">
+    <meta name="theme-color" content="#060B14">
     <meta name="description" content="Open-source development stack for AWS Glue: Powertools runtime library, gtk CLI for packaging and testing, and git pre-commit hooks.">
     <title>Awesome Glue — Developer Tools for AWS Glue</title>
     <meta property="og:type" content="website">
@@ -13,7 +13,10 @@
     <meta property="og:description" content="Open-source development stack for AWS Glue: Powertools runtime library, gtk CLI for packaging and testing, and git pre-commit hooks.">
     <meta property="og:url" content="https://awesome-glue.github.io/">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -50,8 +53,11 @@
     <nav class="nav" aria-label="Primary">
       <div class="container nav-inner">
         <a href="#top" class="logo" aria-label="Awesome Glue home">
-          <img src="assets/logo.svg" alt="" class="logo-icon" width="26" height="24" aria-hidden="true">
-          <span>Awesome Glue</span>
+          <picture class="logo-media">
+            <source media="(max-width: 30em)" srcset="assets/logo.svg" width="28" height="28">
+            <img src="assets/logo-horizontal.svg" alt="" class="logo-lockup" width="160" height="36" aria-hidden="true">
+          </picture>
+          <span class="visually-hidden">Awesome Glue</span>
         </a>
         <ul class="nav-links">
           <li><a href="#tools">Tools</a></li>
@@ -86,12 +92,7 @@
             <article class="tool-split" id="powertools">
               <div class="tool-content">
                 <h3 class="tool-title">
-                  <svg class="tool-title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16.5 9.4 7.55 4.24"/>
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                    <polyline points="3.29 7 12 12 20.71 7"/>
-                    <line x1="12" y1="22" x2="12" y2="12"/>
-                  </svg>
+                  <img src="assets/powertools-logo.svg" alt="" class="tool-title-icon" width="28" height="28" loading="lazy" decoding="async" aria-hidden="true">
                   <span>Powertools for AWS Glue</span>
                 </h3>
                 <p class="tool-desc">Implement AWS Glue best practices with automated job lifecycles, zero-boilerplate Spark sessions, and typed argument validation via dataclasses or Pydantic.</p>
@@ -169,10 +170,7 @@
             <article class="tool-split" id="toolkit">
               <div class="tool-content">
                 <h3 class="tool-title">
-                  <svg class="tool-title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="4 17 10 11 4 5"/>
-                    <line x1="12" x2="20" y1="19" y2="19"/>
-                  </svg>
+                  <img src="assets/toolkit-logo.svg" alt="" class="tool-title-icon" width="28" height="28" loading="lazy" decoding="async" aria-hidden="true">
                   <span>AWS Glue Toolkit</span>
                 </h3>
                 <p class="tool-desc">Configure dependencies in pyproject.toml, run pytest inside Glue Docker containers, and generate deployment wheels that resolve runtime pins automatically.</p>

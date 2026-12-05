@@ -29,6 +29,8 @@ if (CSS.supports('scroll-target-group: auto')) {
 }
 
 // ── Accessible Code Tabs ─────────────────────────────────
+const supportsFocusGroup = Object.hasOwn(HTMLElement.prototype, 'focusGroup');
+
 document.querySelectorAll('.code-tabs').forEach((tablist) => {
   const windowEl = tablist.closest('.code-window');
   if (!windowEl) return;
@@ -42,7 +44,9 @@ document.querySelectorAll('.code-tabs').forEach((tablist) => {
       const isSelected = tab === selectedTab;
       tab.setAttribute('aria-selected', String(isSelected));
       tab.toggleAttribute('focusgroupstart', isSelected);
-      tab.tabIndex = isSelected ? 0 : -1;
+      if (!supportsFocusGroup) {
+        tab.tabIndex = isSelected ? 0 : -1;
+      }
     });
 
     const targetId = selectedTab.getAttribute('data-tab');
@@ -64,35 +68,45 @@ document.querySelectorAll('.code-tabs').forEach((tablist) => {
     selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
   }
 
-  // Initialize roving tabindex
-  tabs.forEach((tab) => {
-    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-  });
-
   tablist.addEventListener('click', (event) => {
     const tab = event.target.closest('.tab-btn');
     if (tab && tablist.contains(tab)) selectTab(tab, true);
   });
 
-  // Arrow key roving navigation (selection follows focus)
-  tablist.addEventListener('keydown', (event) => {
-    const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex === -1) return;
-
-    const nextByKey = {
-      ArrowRight: (currentIndex + 1) % tabs.length,
-      ArrowDown: (currentIndex + 1) % tabs.length,
-      ArrowLeft: (currentIndex - 1 + tabs.length) % tabs.length,
-      ArrowUp: (currentIndex - 1 + tabs.length) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const targetIndex = nextByKey[event.key];
-    if (targetIndex === undefined) return;
-
-    event.preventDefault();
-    selectTab(tabs[targetIndex], true);
+  // Selection follows focus when native focusgroup moves focus between tabs
+  tablist.addEventListener('focusin', (event) => {
+    const tab = event.target.closest('.tab-btn');
+    if (tab && tablist.contains(tab) && tab.getAttribute('aria-selected') !== 'true') {
+      selectTab(tab);
+    }
   });
+
+  if (!supportsFocusGroup) {
+    // Initialize roving tabindex fallback for browsers without focusgroup
+    tabs.forEach((tab) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    });
+
+    // Arrow key roving navigation (selection follows focus)
+    tablist.addEventListener('keydown', (event) => {
+      const currentIndex = tabs.indexOf(document.activeElement);
+      if (currentIndex === -1) return;
+
+      const nextByKey = {
+        ArrowRight: (currentIndex + 1) % tabs.length,
+        ArrowDown: (currentIndex + 1) % tabs.length,
+        ArrowLeft: (currentIndex - 1 + tabs.length) % tabs.length,
+        ArrowUp: (currentIndex - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      const targetIndex = nextByKey[event.key];
+      if (targetIndex === undefined) return;
+
+      event.preventDefault();
+      selectTab(tabs[targetIndex], true);
+    });
+  }
 
   // Reveal tab when find-in-page matches inside a hidden-until-found panel
   panels.forEach((panel) => {
@@ -155,6 +169,7 @@ if ('CommandEvent' in window) {
   }, true);
 } else {
   document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
     const button = event.target.closest('button[command="--copy"]');
     if (!button) return;
     const target = document.getElementById(button.getAttribute('commandfor'));

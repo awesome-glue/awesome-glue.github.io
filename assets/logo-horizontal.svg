@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-labelledby="title">
+  <title id="title">Awesome Glue horizontal lockup (dark mode)</title>
+  <g id="symbol" transform="translate(20, 14) scale(0.67)">
+    <path fill="#3B94FF" d="M 20 46 H 56 L 70 60 L 84 46 H 120 L 86 80 V 98 L 108 120 L 160 68 H 208 L 236 96 V 132 H 180 L 142 170 H 86 L 46 130 V 72 Z"/>
+    <path fill="#22D3EE" d="M 88 188 H 148 L 186 150 H 234 L 174 210 H 110 Z"/>
+  </g>
+  <g id="wordmark" transform="translate(208, 36) scale(1.08)">
+    <g fill="#F8FAFC">
+      <path fill-rule="evenodd" d="M 30 24 H 42 L 60 92 H 49 L 45 77 H 27 L 23 92 H 12 Z M 29 68 H 43 L 36 42 Z"/>
+      <path d="M 68 42 H 78.5 L 86 76 L 93.5 46 H 100.5 L 108 76 L 115.5 42 H 126 L 114 92 H 103.5 L 97 64 L 90.5 92 H 80 Z"/>
+      <path fill-rule="evenodd" d="M 142 40.5 H 168 L 176 48.5 V 71 H 144 V 79.5 L 149 84.5 H 175 V 86.5 L 168 93.5 H 142 L 134 85.5 V 48.5 Z M 144 62 H 166 V 53 L 162.5 49.5 H 147.5 L 144 53 Z"/>
+      <path d="M 192 40.5 H 214 L 222 48.5 V 55.5 H 212 V 52 L 209.5 49.5 H 196.5 L 194 52 V 60 L 196.5 62.5 H 214 L 222 70.5 V 85.5 L 214 93.5 H 192 L 184 85.5 V 78.5 H 194 V 82 L 196.5 84.5 H 209.5 L 212 82 V 73.5 L 209.5 71 H 192 L 184 63 V 48.5 Z"/>
+      <path fill-rule="evenodd" d="M 238 40.5 H 266 L 274 48.5 V 85.5 L 266 93.5 H 238 L 230 85.5 V 48.5 Z M 243.5 49.5 L 240 53 V 81 L 243.5 84.5 H 260.5 L 264 81 V 53 L 260.5 49.5 Z"/>
+      <path d="M 282 42 H 292 V 47 L 297 42 H 311 L 316 47 L 321 42 H 334 L 342 50 V 92 H 332 V 54 L 328.5 50.5 H 317 V 92 H 307 V 50.5 H 295.5 L 292 54 V 92 H 282 Z"/>
+      <path fill-rule="evenodd" d="M 358 40.5 H 384 L 392 48.5 V 71 H 360 V 79.5 L 365 84.5 H 391 V 86.5 L 384 93.5 H 358 L 350 85.5 V 48.5 Z M 360 62 H 382 V 53 L 378.5 49.5 H 363.5 L 360 53 Z"/>
+    </g>
+    <g fill="#58A6FF">
+      <path d="M 426 23.5 H 458 L 468 33.5 V 44 H 457 V 37 L 453 33 H 431 L 426 38 V 79 L 431 84 H 453 L 458 79 V 66 H 442 V 57 H 468 V 83.5 L 458 93.5 H 426 L 416 83.5 V 33.5 Z"/>
+      <path d="M 478 22 H 488 V 92 H 478 Z"/>
+      <path d="M 498 42 H 508 V 81 L 511.5 84.5 H 524.5 L 528 81 V 42 H 538 V 85.5 L 530 93.5 H 506 L 498 85.5 Z"/>
+      <path fill-rule="evenodd" d="M 554 40.5 H 580 L 588 48.5 V 71 H 556 V 79.5 L 561 84.5 H 587 V 86.5 L 580 93.5 H 554 L 546 85.5 V 48.5 Z M 556 62 H 578 V 53 L 574.5 49.5 H 559.5 L 556 53 Z"/>
+    </g>
+  </g>
+</svg>

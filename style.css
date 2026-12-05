@@ -3,7 +3,7 @@
   color-scheme: dark;
   accent-color: var(--accent);
 
-  /* Surfaces */
+  /* Surfaces (Deep Canvas & Abyss Ink) */
   --bg:               #060b14;
   --bg-surface:       #0a1222;
   --bg-surface-hover: #0e192f;
@@ -13,7 +13,7 @@
   --border-control:   #546f99;
   --border-highlight: rgba(88, 166, 255, 0.25);
 
-  /* Typography */
+  /* Typography (Snow Heading) */
   --text:             #cbd5e1;
   --text-heading:     #f8fafc;
   --text-muted:       #94a3b8;
@@ -22,7 +22,10 @@
   /* Brand Palette (>= 4.5:1 text, >= 3:1 UI boundaries) */
   --accent:           #0769d4;
   --accent-hover:     #065bb8;
+  --accent-blue:      #1a7ae8;
+  --accent-spark:     #3b94ff;
   --accent-light:     #58a6ff;
+  --accent-cyan:      #22d3ee;
   --accent-tint:      rgba(7, 105, 212, 0.14);
 
   /* Scrollbars */
@@ -51,6 +54,7 @@
 @media (forced-colors: active) {
   :root {
     --accent-light: Highlight;
+    --accent-cyan: Highlight;
   }
 }
 
@@ -250,7 +254,7 @@ main[tabindex="-1"]:focus {
 
 .section-sub {
   color: var(--text-muted);
-  max-width: 600px;
+  max-width: 60ch;
   margin-inline: auto;
   font-size: 1rem;
   line-height: 1.55;
@@ -263,13 +267,13 @@ main[tabindex="-1"]:focus {
   justify-content: center;
   gap: 8px;
   min-block-size: 44px;
-  padding: 0 22px;
+  padding: 10px 22px;
   border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 0.94rem;
-  line-height: 1;
+  line-height: 1.25;
+  text-align: center;
   cursor: pointer;
-  white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -288,7 +292,7 @@ main[tabindex="-1"]:focus {
 .btn-primary {
   background: var(--accent);
   color: #ffffff;
-  border: 1px solid #146ed8;
+  border: 1px solid var(--accent-blue);
 
   &:hover {
     background: var(--accent-hover);
@@ -301,6 +305,7 @@ main[tabindex="-1"]:focus {
   position: relative;
   display: inline-flex;
   align-items: center;
+  max-inline-size: 100%;
 
   &:has([data-failed]) .tip {
     opacity: 1;
@@ -333,6 +338,7 @@ main[tabindex="-1"]:focus {
   line-height: 1.25;
   min-inline-size: 24px;
   min-block-size: 32px;
+  max-inline-size: 100%;
   color: var(--text-muted);
   background: var(--bg-code);
   border: 1px solid var(--border-control);
@@ -432,11 +438,7 @@ nav.nav {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: clamp(0.94rem, 0.92rem + 0.12vw, 0.98rem);
-  letter-spacing: -0.025em;
-  color: var(--text-heading);
+  justify-content: center;
   transition: opacity 0.15s ease;
 
   &:hover {
@@ -449,11 +451,15 @@ nav.nav {
   }
 }
 
-.logo-icon {
-  width: 26px;
-  height: 24px;
-  object-fit: contain;
+.logo-media {
+  display: block;
   flex-shrink: 0;
+}
+
+.logo-lockup {
+  width: 160px;
+  height: 36px;
+  object-fit: contain;
   display: block;
 }
 
@@ -653,8 +659,11 @@ nav.nav {
 }
 
 .tool-title-icon {
-  color: var(--accent-light);
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
 
 .tool-desc {
@@ -682,7 +691,7 @@ nav.nav {
 }
 
 .feature-check {
-  color: var(--accent-light);
+  color: var(--accent-cyan);
   flex-shrink: 0;
   margin-block-start: 3px;
 }
@@ -836,9 +845,9 @@ nav.nav {
       content: "";
       position: absolute;
       position-anchor: --active-tab;
-      inset-block-start: calc(anchor(bottom) - 2px);
-      inset-inline-start: calc(anchor(left) + 6px);
-      inset-inline-end: calc(anchor(right) + 6px);
+      inset-block-start: calc(anchor(self-end) - 2px);
+      inset-inline-start: calc(anchor(self-start) + 6px);
+      inset-inline-end: calc(anchor(self-end) + 6px);
       border-block-end: 2px solid var(--accent-light);
       pointer-events: none;
 
@@ -1104,7 +1113,7 @@ footer {
 }
 
 /* ── Responsive & Pointer Overrides ─────────────── */
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .tools-stack {
     gap: 48px;
   }
@@ -1119,7 +1128,7 @@ footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   :root {
     --nav-height: 56px;
   }
@@ -1130,15 +1139,6 @@ footer {
 
   .container {
     padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px));
-  }
-
-  .logo {
-    gap: 8px;
-  }
-
-  .logo-icon {
-    width: 24px;
-    height: 22px;
   }
 
   .hero {
@@ -1161,7 +1161,14 @@ footer {
   }
 }
 
-@media (max-height: 600px) {
+@media (max-width: 30em) {
+  .logo-lockup {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-height: 37.5em) {
   .hero {
     padding: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 1.5rem) max(1.25rem, env(safe-area-inset-right, 0px)) 2rem max(1.25rem, env(safe-area-inset-left, 0px));
   }
@@ -1188,12 +1195,15 @@ footer {
     align-items: center;
   }
 
-  .nav-links a {
-    min-inline-size: 44px;
-    justify-content: center;
-  }
-
+  .logo,
+  .nav-links a,
+  .tab-btn,
+  .btn-copy-code,
   .tool-github-link {
     min-inline-size: 44px;
+  }
+
+  .nav-links a {
+    justify-content: center;
   }
 }
